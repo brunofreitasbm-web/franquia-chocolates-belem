@@ -22,3 +22,7 @@
 - [Como funciona o repasse de franquia Cacau Show](https://franquia-belem.netlify.app/repasse-de-franquia-cacau-show/): etapas, COF e o que conferir.
 - [Quanto custa uma franquia Cacau Show](https://franquia-belem.netlify.app/quanto-custa-franquia-cacau-show/): modelos da franqueadora (com fonte) x repasse.
 - [Perguntas frequentes](https://franquia-belem.netlify.app/perguntas-frequentes/): respostas diretas sobre valores, processo e aprovação.
+
+## Circuito infantil (outra oferta, mesma casa)
+- [Circuito de carrinhos elétricos infantis à venda](https://franquia-belem.netlify.app/circuito/): 9 veículos em shopping na Av. Augusto Montenegro, Belém; venda de R$ 75 mil; média de R$ 14,7 mil/mês (PDV, set a nov/2026), cerca de 3 meses de histórico. Receita bruta, não lucro; cessão sujeita à aprovação do shopping.
+- [Operação à venda](https://franquia-belem.netlify.app/circuito/circuito-infantil-a-venda-belem/), [como funciona o aluguel de carrinhos elétricos](https://franquia-belem.netlify.app/circuito/aluguel-de-carrinhos-eletricos-infantis/), [o que conferir ao comprar](https://franquia-belem.netlify.app/circuito/comprar-circuito-infantil-em-operacao/), [perguntas frequentes](https://franquia-belem.netlify.app/circuito/perguntas-frequentes/).
