@@ -38,6 +38,26 @@
   <url>
     <loc>https://franquia-belem.netlify.app/circuito/</loc>
     <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://franquia-belem.netlify.app/circuito/aluguel-de-carrinhos-eletricos-infantis/</loc>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://franquia-belem.netlify.app/circuito/comprar-circuito-infantil-em-operacao/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://franquia-belem.netlify.app/circuito/circuito-infantil-a-venda-belem/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://franquia-belem.netlify.app/circuito/perguntas-frequentes/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.5</priority>
   </url>
 </urlset>

@@ -1,0 +1,17 @@
+/* Tema do circuito infantil sobre assets/site.css: petróleo, turquesa e amarelo. */
+:root{
+  --cocoa:#0a2a31; --cocoa-2:#0f3a43; --paper:#faf8f3; --cream:#e9efec; --rule:#d5d9d0;
+  --ink:#14262a; --ink-soft:#4a5a5e; --caramel:#0f6e71; --gold:#f5b82e; --olive:#4a5a5e;
+}
+::selection{background:var(--caramel)}
+.btn:hover{background:#0a5559}
+.top .btn:hover,.cta .btn:hover{background:#ffcb57}
+.top nav a,.top nav{color:#cfe0e1}
+.brand small{color:var(--gold)}
+.cta p,footer p{color:#b9d2d4}
+footer{color:#b9d2d4}
+.fiche dd.big{color:var(--caramel)}
+.shots{display:grid;gap:14px;margin:0 0 1.6em}
+.shots figure{margin:0}
+.shots img{display:block;width:100%;border-radius:4px}
+.shots figcaption{font-size:.82rem;color:var(--ink-soft);margin-top:6px}

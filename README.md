@@ -42,28 +42,15 @@ antes de divulgar a página. Lista completa:
 - [ ] Testar o envio do formulário em produção (Netlify Forms só funciona após deploy)
 - [ ] Configurar notificação de novos leads em Site settings → Forms → Notifications no Netlify
 
-## Como editar a copy (bundle)
-
-O `index.html` publicado é um bundle: a página real fica embutida como uma string JSON em
-`<script type="__bundler/template">`. Fluxo seguro de edição:
-
-1. Extrair a versão plana a partir do bundle ao vivo: `python3 tools/bundle.py extract` gera `scratch_s4.html`.
-2. Editar a copy em `scratch_s4.html`.
-3. Reembutir: `python3 tools/bundle.py embed` reescreve o template em `index.html` (o script escapa
-   `</script>` como `<\/script>`, senão o bundle quebra) **e regenera sozinho** o `<head>` de SEO
-   (title, description, canonical, Open Graph, JSON-LD — tudo vindo do `<helmet>` do template) e o
-   texto estático da página (`<main id="prerender">`).
-4. Não edite à mão o que fica entre `<!-- seo:start/end -->` e `<!-- prerender:start/end -->` em `index.html`:
-   a próxima execução do `embed` sobrescreve.
-
-Por que o prerender existe: o bundle só monta a página com JavaScript. Sem ele, WhatsApp/Instagram,
-crawlers de IA (GPTBot, ClaudeBot, PerplexityBot) e qualquer leitor de HTML cru enxergam só "Unpacking...".
-Título ≤ 65 caracteres e description ≤ 160 caracteres, senão o Google trunca.
-
-O script fica em `tools/bundle.py`. A copy segue `dna-oferta.md`.
+## Como editar a página
+A home é HTML estático: `index.html` (copy e SEO), `assets/site.css` + `assets/home.css` (visual) e `assets/home.js` (troca de loja,
+galeria e envio do formulário). Edite direto, sem etapa de build. Título ≤ 65 caracteres e description ≤ 160, senão o Google trunca.
+O formulário `repasse-cacau-show` é um formulário Netlify real na própria página; os eventos `generate_lead` (GA) e `Lead` (Meta) só
+disparam depois que o Netlify confirma o envio. A copy segue `dna-oferta.md`.
+As fotos da Marambaia e de Icoaraci ficam em `images/*.webp`.
 
 ## Rodando localmente
-Basta abrir `index.html` no navegador, ou servir a pasta com qualquer servidor estático.
+Sirva a pasta com qualquer servidor estático (ex.: `python3 -m http.server`): os caminhos de CSS/JS/imagens são absolutos (`/assets/...`).
 
 ## Deploy
 Repositório conectado ao Netlify — todo push na branch `main` gera um novo deploy automaticamente.

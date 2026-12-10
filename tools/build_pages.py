@@ -304,22 +304,40 @@ TITLES['repasse-de-franquia-cacau-show'] = 'Como funciona o repasse de franquia'
 TITLES['quanto-custa-franquia-cacau-show'] = 'Quanto custa uma franquia Cacau Show'
 TITLES['perguntas-frequentes'] = 'Perguntas frequentes sobre o repasse'
 
+PIXEL = """<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1125639163296575');fbq('track','PageView');
+</script>"""
+
+CHOC = dict(
+    nav=NAV[:5], related=RELATED, titles=TITLES, brand='Repasse de Loja', brand_small='Cacau Show · Belém/PA', home='/',
+    cta_href='/?utm_source=site&utm_medium=subpagina&utm_content=%s#lead-form-container', theme_css='', theme_color='#1c120d',
+    pixel=PIXEL, og=OG, site=SITE, ga_page=None, og_alt='Repasse de loja Cacau Show em operação em Belém/PA', eyebrow='Repasse direto do franqueado', hero_note='Receita bruta, não é lucro. Transferência sujeita à aprovação da franqueadora.',
+    cta_btn='Cadastrar meu interesse', cta_head='Quer ver o DRE completo?',
+    cta_text='Cadastre seu interesse. Respondo pessoalmente em até 2 dias úteis e envio o termo de confidencialidade.',
+    footer="""<p>Repasse direto do franqueado: lojas Cacau Show em operação na Marambaia e em Icoaraci, Belém/PA. Este é um site independente de repasse; não é um canal oficial da Cacau Show. A marca pertence aos seus titulares.</p>
+<p>Faturamento citado é receita bruta dos últimos 12 meses, sem promessa de lucro ou retorno. A transferência depende da aprovação da franqueadora.</p>
+<p><a href="/">Página inicial</a> · <a href="/perguntas-frequentes/">Perguntas frequentes</a> · © 2026</p>""",
+)
+
 def esc(s): return html.escape(s, quote=True)
 
-def schema_json(slug, p):
+def schema_json(slug, p, cfg=None):
+    cfg = cfg or CHOC
+    OGX, SITEX = cfg['og'], cfg['site']
     url = '%s/%s/' % (BASE, slug)
     qa = p.get('allfaq') or p.get('faqs') or []
     graph = [
         {'@type': 'WebPage', '@id': url + '#webpage', 'url': url, 'name': p['title'], 'description': p['desc'], 'inLanguage': 'pt-BR',
-         'isPartOf': {'@id': BASE + '/#website'}, 'primaryImageOfPage': OG, 'dateModified': HOJE},
+         'isPartOf': {'@id': BASE + '/#website'}, 'primaryImageOfPage': OGX, 'dateModified': HOJE},
         {'@type': 'BreadcrumbList', '@id': url + '#breadcrumb', 'itemListElement': [
             {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': (BASE + h if h else url)} for i, (n, h) in enumerate(p['crumbs'])]},
     ]
     if p['schema'] == 'article':
         graph.append({'@type': 'Article', '@id': url + '#article', 'headline': p['h1'], 'description': p['desc'], 'inLanguage': 'pt-BR',
-                      'mainEntityOfPage': {'@id': url + '#webpage'}, 'datePublished': HOJE, 'dateModified': HOJE, 'image': OG,
-                      'author': {'@type': 'Organization', 'name': SITE, 'url': BASE + '/'},
-                      'publisher': {'@type': 'Organization', 'name': SITE, 'url': BASE + '/'}})
+                      'mainEntityOfPage': {'@id': url + '#webpage'}, 'datePublished': HOJE, 'dateModified': HOJE, 'image': OGX,
+                      'author': {'@type': 'Organization', 'name': SITEX, 'url': BASE + '/'},
+                      'publisher': {'@type': 'Organization', 'name': SITEX, 'url': BASE + '/'}})
     if p['schema'] == 'offer':
         graph.append({'@type': 'Offer', '@id': url + '#oferta', 'name': p['h1'], 'description': p['desc'], 'price': p['price'], 'priceCurrency': 'BRL',
                       'availability': 'https://schema.org/InStock', 'areaServed': {'@type': 'Place', 'name': p['local']}, 'url': url})
@@ -328,14 +346,15 @@ def schema_json(slug, p):
                       'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': plain(a)}} for q, a in qa]})
     return json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False, indent=2)
 
-def render(slug, p):
+def render(slug, p, cfg=None):
+    cfg = cfg or CHOC
     url = '%s/%s/' % (BASE, slug)
-    cta = '/?utm_source=site&utm_medium=subpagina&utm_content=%s#lead-form-container' % slug
+    cta = cfg['cta_href'] % slug
     ficha = ''.join('<div><dt>%s</dt><dd%s>%s</dd></div>' % (esc(t[0]), ' class="big"' if len(t) > 2 else '', esc(t[1])) for t in p['ficha'])
     toc = ''.join('<li><a href="#%s">%s</a></li>' % (a, esc(t)) for a, t in p['toc'])
     crumbs = '<span aria-hidden="true">/</span>'.join(('<a href="%s">%s</a>' % (h, esc(n)) if h else '<span aria-current="page">%s</span>' % esc(n)) for n, h in p['crumbs'])
-    nav = ''.join('<a href="/%s/"%s>%s</a>' % (s, ' aria-current="page"' if s == slug else '', esc(n)) for s, n in NAV[:5])
-    rel = ''.join('<li><a href="/%s/">%s</a></li>' % (s, esc(TITLES[s])) for s in RELATED[slug])
+    nav = ''.join('<a href="/%s/"%s>%s</a>' % (s, ' aria-current="page"' if s == slug else '', esc(n)) for s, n in cfg['nav'])
+    rel = ''.join('<li><a href="/%s/">%s</a></li>' % (s, esc(cfg['titles'][s])) for s in cfg['related'][slug])
     body = p['body']
     if p.get('faqs'):
         body += '<section id="faq"><h2>Perguntas frequentes</h2>' + faq(p['faqs']) + '</section>'
@@ -358,15 +377,17 @@ def render(slug, p):
 <meta property="og:image" content="{og}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{og_alt}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:image" content="{og}">
-<meta name="theme-color" content="#1c120d">
+<meta name="theme-color" content="{theme_color}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
+{theme_css}
 <script type="application/ld+json">
 {schema}
 </script>
@@ -375,14 +396,11 @@ def render(slug, p):
 window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}
 gtag('js',new Date());gtag('config','G-F6TLK2YJGE');
 </script>
-<script>
-!function(f,b,e,v,n,t,s){{if(f.fbq)return;n=f.fbq=function(){{n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)}};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','1125639163296575');fbq('track','PageView');
-</script>
+{pixel}
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="brand" href="/">Repasse de Loja<small>Cacau Show · Belém/PA</small></a>
+<a class="brand" href="{home}">{brand}<small>{brand_small}</small></a>
 <nav aria-label="Principal">{nav}</nav>
 <a class="btn sm" href="{cta}" data-cta="header">Quero saber mais</a>
 </div></header>
@@ -390,33 +408,31 @@ fbq('init','1125639163296575');fbq('track','PageView');
 <div class="hero"><div class="wrap">
 <nav class="crumbs" aria-label="Você está em">{crumbs}</nav>
 <div class="hero-grid">
-<div><p class="eyebrow">Repasse direto do franqueado</p>
+<div><p class="eyebrow">{eyebrow}</p>
 <h1>{h1}</h1>
 <p class="lead">{lead}</p>
-<div class="cta-row"><a class="btn" href="{cta}" data-cta="hero">Cadastrar meu interesse</a><a class="btn line" href="#faq">Ver perguntas</a></div></div>
-<div><dl class="fiche">{ficha}</dl><p class="fiche-note">Receita bruta, não é lucro. Transferência sujeita à aprovação da franqueadora.</p></div>
+<div class="cta-row"><a class="btn" href="{cta}" data-cta="hero">{cta_btn}</a><a class="btn line" href="#faq">Ver perguntas</a></div></div>
+<div><dl class="fiche">{ficha}</dl><p class="fiche-note">{hero_note}</p></div>
 </div></div></div>
 <div class="wrap body">
 <aside class="toc" aria-label="Neste guia"><p>Neste guia</p><ol>{toc}</ol></aside>
 <article>{body}</article>
 </div>
 <section class="cta"><div class="wrap">
-<div><h2>Quer ver o DRE completo?</h2><p>Cadastre seu interesse. Respondo pessoalmente em até 2 dias úteis e envio o termo de confidencialidade.</p></div>
-<div><a class="btn" href="{cta}" data-cta="final">Cadastrar meu interesse</a></div>
+<div><h2>{cta_head}</h2><p>{cta_text}</p></div>
+<div><a class="btn" href="{cta}" data-cta="final">{cta_btn}</a></div>
 </div></section>
 <div class="wrap more"><h2>Continue lendo</h2><ul>{rel}</ul></div>
 </main>
 <footer><div class="wrap">
-<p>Repasse direto do franqueado: lojas Cacau Show em operação na Marambaia e em Icoaraci, Belém/PA. Este é um site independente de repasse; não é um canal oficial da Cacau Show. A marca pertence aos seus titulares.</p>
-<p>Faturamento citado é receita bruta dos últimos 12 meses, sem promessa de lucro ou retorno. A transferência depende da aprovação da franqueadora.</p>
-<p><a href="/">Página inicial</a> · <a href="/perguntas-frequentes/">Perguntas frequentes</a> · © 2026</p>
+{footer}
 </div></footer>
 <script>
 document.addEventListener('click',function(e){{var a=e.target.closest('[data-cta]');if(a&&window.gtag){{gtag('event','cta_click',{{page:'{slug}',position:a.getAttribute('data-cta')}});}}}});
 </script>
 </body>
 </html>
-'''.format(title=esc(p['title']), desc=esc(p['desc']), url=url, site=esc(SITE), og=OG, schema=schema_json(slug, p), nav=nav, cta=cta,
+'''.format(title=esc(p['title']), desc=esc(p['desc']), url=url, site=esc(cfg['site']), og=cfg['og'], og_alt=esc(cfg.get('og_alt','')), schema=schema_json(slug, p, cfg), nav=nav, cta=cta, theme_color=cfg['theme_color'], theme_css=cfg['theme_css'], pixel=cfg['pixel'], home=cfg['home'], brand=cfg['brand'], brand_small=cfg['brand_small'], eyebrow=cfg['eyebrow'], cta_btn=cfg['cta_btn'], hero_note=cfg['hero_note'], cta_head=cfg['cta_head'], cta_text=cfg['cta_text'], footer=cfg['footer'],
            crumbs=crumbs, h1=esc(p['h1']), lead=esc(p['lead']), ficha=ficha, toc=toc, body=body, rel=rel, slug=slug)
 
 def main():
@@ -427,7 +443,7 @@ def main():
         open(os.path.join(slug, 'index.html'), 'w', encoding='utf-8').write(render(slug, p))
         print('ok', slug, len(p['title']), len(p['desc']))
     urls = [('/', '1.0'), ('/franquia-cacau-show-belem/', '0.9'), ('/franquia-cacau-show-marambaia/', '0.9'), ('/franquia-cacau-show-icoaraci/', '0.9'),
-            ('/repasse-de-franquia-cacau-show/', '0.8'), ('/quanto-custa-franquia-cacau-show/', '0.8'), ('/perguntas-frequentes/', '0.7'), ('/circuito/', '0.6')]
+            ('/repasse-de-franquia-cacau-show/', '0.8'), ('/quanto-custa-franquia-cacau-show/', '0.8'), ('/perguntas-frequentes/', '0.7'), ('/circuito/', '0.7'), ('/circuito/aluguel-de-carrinhos-eletricos-infantis/', '0.6'), ('/circuito/comprar-circuito-infantil-em-operacao/', '0.6'), ('/circuito/circuito-infantil-a-venda-belem/', '0.7'), ('/circuito/perguntas-frequentes/', '0.5')]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
         '  <url>\n    <loc>%s%s</loc>\n    <lastmod>%s</lastmod>\n    <priority>%s</priority>\n  </url>\n' % (BASE, u, HOJE, pr) for u, pr in urls) + '</urlset>\n'
     open('sitemap.xml', 'w', encoding='utf-8').write(sm)
