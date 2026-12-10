@@ -16,3 +16,9 @@
 
 ## Páginas
 - [Página principal](https://franquia-belem.netlify.app/): oportunidade, sazonalidade, como funciona, FAQ e formulário de triagem.
+- [Franquia Cacau Show em Belém](https://franquia-belem.netlify.app/franquia-cacau-show-belem/): visão das duas lojas lado a lado.
+- [Loja da Marambaia](https://franquia-belem.netlify.app/franquia-cacau-show-marambaia/): R$ 200 mil, R$ 1,23 milhão em 12 meses.
+- [Loja de Icoaraci](https://franquia-belem.netlify.app/franquia-cacau-show-icoaraci/): R$ 158 mil, R$ 756 mil em 12 meses, aluguel R$ 3.000/mês.
+- [Como funciona o repasse de franquia Cacau Show](https://franquia-belem.netlify.app/repasse-de-franquia-cacau-show/): etapas, COF e o que conferir.
+- [Quanto custa uma franquia Cacau Show](https://franquia-belem.netlify.app/quanto-custa-franquia-cacau-show/): modelos da franqueadora (com fonte) x repasse.
+- [Perguntas frequentes](https://franquia-belem.netlify.app/perguntas-frequentes/): respostas diretas sobre valores, processo e aprovação.
