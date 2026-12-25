@@ -443,7 +443,7 @@ def main():
         open(os.path.join(slug, 'index.html'), 'w', encoding='utf-8').write(render(slug, p))
         print('ok', slug, len(p['title']), len(p['desc']))
     urls = [('/', '1.0'), ('/franquia-cacau-show-belem/', '0.9'), ('/franquia-cacau-show-marambaia/', '0.9'), ('/franquia-cacau-show-icoaraci/', '0.9'),
-            ('/repasse-de-franquia-cacau-show/', '0.8'), ('/quanto-custa-franquia-cacau-show/', '0.8'), ('/perguntas-frequentes/', '0.7'), ('/circuito/', '0.7'), ('/circuito/aluguel-de-carrinhos-eletricos-infantis/', '0.6'), ('/circuito/comprar-circuito-infantil-em-operacao/', '0.6'), ('/circuito/circuito-infantil-a-venda-belem/', '0.7'), ('/circuito/perguntas-frequentes/', '0.5')]
+            ('/repasse-de-franquia-cacau-show/', '0.8'), ('/quanto-custa-franquia-cacau-show/', '0.8'), ('/perguntas-frequentes/', '0.7')]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
         '  <url>\n    <loc>%s%s</loc>\n    <lastmod>%s</lastmod>\n    <priority>%s</priority>\n  </url>\n' % (BASE, u, HOJE, pr) for u, pr in urls) + '</urlset>\n'
     open('sitemap.xml', 'w', encoding='utf-8').write(sm)
